@@ -3,6 +3,7 @@
 ## Install Netdata master
 
 To install Netdata run the following on the master node
+    
     bash <(curl -Ss https://my-netdata.io/kickstart.sh) all
 
 Create an API key
@@ -13,6 +14,7 @@ Edit your netdata stream.conf and change the Master section
     vim /etc/netdata/stream.conf
 
 Replace the API with your API key and enable the master
+
     [a38ff2b5-d132-4bbb-9e7c-0737db51a07d]
     enabled = yes
     default history = 3600
@@ -23,6 +25,7 @@ Now start your Netdata master node
 ## Installing Netdata on the client node
 
 Run the following command on your client, this will install the static prebuilt version of Netdata
+    
     bash <(curl -Ss https://my-netdata.io/kickstart-static64.sh)
 
 After installing Netdata successfully, change the stream config under the slave section
@@ -38,11 +41,11 @@ We don't need to keep the collected data in the slaves databases, so we disable 
 
     vim /opt/netdata/etc/netdata/netdata.conf
 
-[global]
+    [global]
     # disable the local database
         memory mode = none
 
-[health]
+    [health]
     # disable health checks
     enabled = no
 
