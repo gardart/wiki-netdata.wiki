@@ -29,6 +29,7 @@ Run the following command on your client, this will install the static prebuilt 
     bash <(curl -Ss https://my-netdata.io/kickstart-static64.sh)
 
 After installing Netdata successfully, change the stream config under the slave section
+    
     vim /opt/netdata/etc/netdata/stream.conf
 
     [stream]
@@ -50,6 +51,7 @@ We don't need to keep the collected data in the slaves databases, so we disable 
     enabled = no
 
 After configuration is done, start your Netdata client
+    
     systemctl restart netdata
 
 ## Archiving collected data to Graphite backend
@@ -66,7 +68,9 @@ You will need to have Docker, make and docker-compose installed
     make up
     docker ps
 
-2876bd29472b        kamon/grafana_graphite    "/usr/bin/supervisord"   27 minutes ago      Up 27 minutes       0.0.0.0:80-81->80-81/tcp, 0.0.0.0:2003->2003/tcp, 0.0.0.0:8126->8126/tcp, 0.0.0.0:8125->8125/udp   kamon-grafana-dashboard
+    2876bd29472b        kamon/grafana_graphite    "/usr/bin/supervisord"   27 minutes ago      Up 27 minutes       
+    0.0.0.0:80-81->80-81/tcp, 0.0.0.0:2003->2003/tcp, 0.0.0.0:8126->8126/tcp, 0.0.0.0:8125->8125/udp   kamon-grafana-
+    dashboard
 
 You can connect to your Graphite web interface on port 81 and Grafana UI on port 80. Graphite will be listening for metrics on tcp port 2003. We will not use the Statsd port.
 
